@@ -1,0 +1,9 @@
+{
+  "name": "tablesnap-extension",
+  "version": "1.0.0",
+  "description": "100% local, privacy-first web table exporter to Excel (.xlsx), CSV, JSON, SQL & Markdown.",
+  "scripts": {
+    "test": "bun test"
+  },
+  "private": true
+}

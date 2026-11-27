@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="TableSnap" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">TableSnap</h1>
+          <p class="brand-sub">100% Local Table Exporter</p>
+        </div>
+      </div>
+      <span id="plan-badge" class="badge badge-free">FREE</span>
+    </header>
+
+    <section id="status-bar" class="status-bar">
+      <span id="status-text">Scanning active page...</span>
+      <button id="btn-rescan" class="btn-link" type="button">Rescan</button>
+    </section>
+
+    <section id="empty-state" class="empty-state hidden">
+      <p class="empty-title">No tables found on this page</p>
+      <p class="empty-desc">Open a page containing an HTML table or web-app data grid, then click Rescan.</p>
+    </section>
+
+    <main id="main-content" class="hidden">
+      <div class="section-row">
+        <label class="label" for="table-select">Detected Tables</label>
+        <span id="table-meta" class="meta"></span>
+      </div>
+      <select id="table-select" class="select"></select>
+
+      <div id="preview-wrap" class="preview-wrap">
+        <table id="preview-table" class="preview-table"></table>
+      </div>
+
+      <div class="options-row">
+        <label class="checkbox-label" title="Remove duplicate rows & clean currency formatting (Pro)">
+          <input id="opt-clean" type="checkbox" />
+          <span>Clean numbers &amp; deduplicate</span>
+          <span class="pro-tag">PRO</span>
+        </label>
+      </div>
+
+      <div class="actions-group">
+        <div class="group-label">Free Exports</div>
+        <div class="btn-grid">
+          <button id="btn-csv" class="btn btn-primary" type="button">Download CSV</button>
+          <button id="btn-copy-csv" class="btn btn-secondary" type="button">Copy CSV</button>
+          <button id="btn-md" class="btn btn-secondary" type="button">Download .md</button>
+          <button id="btn-copy-md" class="btn btn-secondary" type="button">Copy Markdown</button>
+        </div>
+      </div>
+
+      <div class="actions-group">
+        <div class="group-label">Pro Exports <span class="pro-tag">PRO</span></div>
+        <div class="btn-grid">
+          <button id="btn-xlsx" class="btn btn-pro" type="button">Excel .xlsx</button>
+          <button id="btn-xlsx-all" class="btn btn-pro" type="button">All → Multi-Sheet</button>
+          <button id="btn-json" class="btn btn-secondary" type="button">Download JSON</button>
+          <button id="btn-sql" class="btn btn-secondary" type="button">Download SQL</button>
+        </div>
+      </div>
+    </main>
+
+    <section id="toast" class="toast hidden"></section>
+
+    <footer id="pro-box" class="pro-box">
+      <div class="pro-header">
+        <strong>Unlock TableSnap Pro — $9.99 once</strong>
+        <a id="buy-link" href="https://nicolastic1642.gumroad.com/l/tablesnap-pro" target="_blank" rel="noopener noreferrer" class="btn-upgrade">Get Pro</a>
+      </div>
+      <p class="pro-desc">Multi-sheet Excel (.xlsx), JSON, SQL, ARIA/Notion/Stripe web tables &amp; data cleaning. No subscription.</p>
+      <div class="license-row">
+        <input id="license-input" type="text" class="input" placeholder="Paste Gumroad license key..." />
+        <button id="btn-activate" class="btn btn-small" type="button">Activate</button>
+      </div>
+      <p id="license-msg" class="license-msg hidden"></p>
+    </footer>
+
+    <footer id="pro-active-box" class="pro-active-box hidden">
+      <span>TableSnap Pro Active</span>
+      <button id="btn-deactivate" class="btn-link" type="button">Remove Key</button>
+    </footer>
+  </div>
+
+  <script src="xlsx-builder.js"></script>
+  <script src="formatters.js"></script>
+  <script src="license.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

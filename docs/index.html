@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap — Export Any Web Table to Excel (.xlsx), CSV, JSON & SQL</title>
+  <meta name="description" content="100% local, privacy-first browser extension to export any HTML or web-app table to Excel (.xlsx), CSV, Markdown, JSON, and SQL in one click." />
+  <style>
+    :root {
+      --bg: #080d12;
+      --surface: #111923;
+      --border: #223041;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #0e2420 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 80px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; }
+    .logo { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #fff; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 16px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .hero { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7; font-size: 12px; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .sub { font-size: 17px; color: var(--muted); margin-bottom: 28px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 10px;
+      font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent-dark); color: #fff; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-pro { background: var(--amber); color: #080d12; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 48px 0; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .demo-section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; margin: 48px 0;
+    }
+    .demo-section h2 { font-size: 20px; margin-bottom: 8px; }
+    .demo-section p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+    th { background: #172330; color: #6ee7b7; }
+    .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 64px; border-top: 1px solid var(--border); padding-top: 24px; }
+    .footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="#">Table<span>Snap</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#demo">Try Demo Table</a>
+        <a href="https://github.com/nanemones/tablesnap" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://nicolastic1642.gumroad.com/l/tablesnap-pro" target="_blank" rel="noopener" style="color:#f59e0b;font-weight:700;">Pro $9.99</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">100% Local · Zero Tracking · No Subscription</div>
+      <h1>Export Any Web Table to Excel, CSV, JSON &amp; SQL in 1 Click</h1>
+      <p class="sub">Stop fighting broken copy-paste formatting. TableSnap extracts HTML tables and modern web-app data grids directly in your browser — with native multi-sheet <code>.xlsx</code> output.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/nanemones/tablesnap/releases" target="_blank" rel="noopener">Download Free Extension</a>
+        <a class="btn btn-pro" href="https://nicolastic1642.gumroad.com/l/tablesnap-pro" target="_blank" rel="noopener">Unlock Pro — $9.99 Once</a>
+        <a class="btn btn-outline" href="https://github.com/nanemones/tablesnap" target="_blank" rel="noopener">View Source</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Native Multi-Sheet Excel (.xlsx)</h3>
+        <p>Generates real OpenXML <code>.xlsx</code> workbooks locally with styled headers, auto column widths, and proper numeric types — or export every table on the page into one multi-sheet file.</p>
+      </div>
+      <div class="card">
+        <h3>Accurate Colspan &amp; Rowspan</h3>
+        <p>Unlike naive scrapers that shift columns on merged cells, TableSnap expands complex <code>colspan</code> and <code>rowspan</code> layouts cleanly.</p>
+      </div>
+      <div class="card">
+        <h3>JSON, SQL &amp; Data Cleaner</h3>
+        <p>Auto-infer types for JSON and SQL <code>CREATE TABLE</code> + <code>INSERT INTO</code> scripts. Clean currency symbols, commas, empty rows, and duplicates in one toggle.</p>
+      </div>
+      <div class="card">
+        <h3>Privacy-First Architecture</h3>
+        <p>Zero cloud servers, zero analytics, and zero <code>&lt;all_urls&gt;</code> permissions. TableSnap only inspects the active tab when you click its icon.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="demo-section">
+      <h2>Live Demo Table — Test TableSnap Right Here</h2>
+      <p>Once installed, click the TableSnap icon on this page to test instant CSV, Markdown, Excel (.xlsx), JSON, and SQL export:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Price</th>
+            <th>Formats</th>
+            <th>Privacy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>TableSnap Free</td>
+            <td>$0</td>
+            <td>CSV (UTF-8 BOM), Markdown</td>
+            <td>100% Local</td>
+          </tr>
+          <tr>
+            <td>TableSnap Pro</td>
+            <td>$9.99 one-time</td>
+            <td>Excel .xlsx, Multi-Sheet .xlsx, JSON, SQL, ARIA Grids</td>
+            <td>100% Local</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer">
+      <p>Built by <a href="https://github.com/nanemones">nanemones</a> · Also check out <a href="https://nanemones.github.io/chatvault/">ChatVault</a> (Local AI Chat Exporter)</p>
+    </footer>
+  </div>
+</body>
+</html>
