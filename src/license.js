@@ -2,7 +2,7 @@
 // Replace GUMROAD_PRODUCT_ID with the live Gumroad Product ID once created.
 
 (function (globalScope) {
-  const GUMROAD_PRODUCT_ID = "REPLACE_WITH_GUMROAD_PRODUCT_ID"
+  const GUMROAD_PRODUCT_ID = "1cK4VHzfERlJi8-K_r4WNQ=="
   const GUMROAD_CHECKOUT_URL = "https://nicolastic1642.gumroad.com/l/tablesnap-pro"
   const STORAGE_KEY = "tablesnap_pro_license"
 
