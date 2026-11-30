@@ -22,7 +22,7 @@
 
 ## Install
 
-- **Firefox**: Install from Firefox Add-ons (AMO) *(coming soon / pending review)*
+- **Firefox**: **[Install Free on Firefox Add-ons](https://addons.mozilla.org/addon/tablesnap-web-table-to-excel/)**
 - **Chrome / Brave / Edge / Arc**: Download `tablesnap-v1.0.0.zip` from [GitHub Releases](https://github.com/nanemones/tablesnap/releases), unzip, open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**.
 
 ## Upgrade to Pro
