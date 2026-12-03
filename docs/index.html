@@ -111,37 +111,38 @@
     </section>
 
     <section id="demo" class="demo-section">
-      <h2>Live Demo Table — Test TableSnap Right Here</h2>
-      <p>Once installed, click the TableSnap icon on this page to test instant CSV, Markdown, Excel (.xlsx), JSON, and SQL export:</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Plan</th>
-            <th>Price</th>
-            <th>Formats</th>
-            <th>Privacy</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>TableSnap Free</td>
-            <td>$0</td>
-            <td>CSV (UTF-8 BOM), Markdown</td>
-            <td>100% Local</td>
-          </tr>
-          <tr>
-            <td>TableSnap Pro</td>
-            <td>$9.99 one-time</td>
-            <td>Excel .xlsx, Multi-Sheet .xlsx, JSON, SQL, ARIA Grids</td>
-            <td>100% Local</td>
-          </tr>
-        </tbody>
-      </table>
+      <h2>Live Offline Table Converter — Try Without Installing</h2>
+      <p>Paste any HTML <code>&lt;table&gt;</code>, CSV, Markdown table, or cells copied from Excel/Google Sheets below. Runs 100% locally in your browser.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+        <label style="font-size:13px;color:var(--muted);cursor:pointer;"><input id="ts-clean" type="checkbox" checked /> Clean currency &amp; deduplicate rows</label>
+        <span id="ts-plan-badge" style="font-size:11px;font-weight:700;color:#6ee7b7;">FREE MODE</span>
+      </div>
+      <textarea id="ts-input" rows="5" style="width:100%;background:#080d12;color:#f1f5f9;border:1px solid var(--border);border-radius:8px;padding:10px;font-family:monospace;font-size:12px;margin-bottom:10px;">Product,Price,Units,Category
+PDFVault Pro,$14.99,42,Offline PDF
+ChatVault Pro,$9.99,68,AI Tools
+TableSnap Pro,$9.99,51,Data Export</textarea>
+      <div class="cta-row" style="justify-content:flex-start;margin-bottom:10px;">
+        <button id="ts-btn-csv" class="btn btn-primary" type="button" style="cursor:pointer;padding:8px 14px;font-size:13px;">Export CSV (Free)</button>
+        <button id="ts-btn-md" class="btn btn-outline" type="button" style="cursor:pointer;padding:8px 14px;font-size:13px;">To Markdown (Free)</button>
+        <button id="ts-btn-xlsx" class="btn btn-pro" type="button" style="cursor:pointer;padding:8px 14px;font-size:13px;">Excel .xlsx (Pro)</button>
+        <button id="ts-btn-json" class="btn btn-outline" type="button" style="cursor:pointer;padding:8px 14px;font-size:13px;">JSON (Pro)</button>
+        <button id="ts-btn-sql" class="btn btn-outline" type="button" style="cursor:pointer;padding:8px 14px;font-size:13px;">SQL INSERT (Pro)</button>
+      </div>
+      <p id="ts-toast" style="display:none;font-size:13px;font-weight:600;margin-bottom:8px;"></p>
+      <textarea id="ts-output" rows="5" readonly placeholder="Converted output preview appears here..." style="width:100%;background:#080d12;color:#94a3b8;border:1px solid var(--border);border-radius:8px;padding:10px;font-family:monospace;font-size:12px;margin-bottom:12px;"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input id="ts-license-input" type="text" placeholder="Have a TableSnap Pro Gumroad key? Paste here..." style="flex:1;min-width:200px;background:#080d12;color:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;" />
+        <button id="ts-license-btn" class="btn btn-primary" type="button" style="cursor:pointer;padding:8px 14px;font-size:13px;">Activate Pro</button>
+      </div>
     </section>
 
     <footer class="footer">
       <p>Built by <a href="https://github.com/nanemones">nanemones</a> · Also check out <a href="https://nanemones.github.io/chatvault/">ChatVault</a> (Local AI Chat Exporter)</p>
     </footer>
   </div>
+  <script src="xlsx-builder.js"></script>
+  <script src="formatters.js"></script>
+  <script src="license.js"></script>
+  <script src="web-app.js"></script>
 </body>
 </html>
